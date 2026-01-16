@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuriosamente Group - Inteligencia de Negocios</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+            z-index: 0;
+        }
+
+        .header > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section {
+            margin-bottom: 80px;
+        }
+
+        .section h2 {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .about-section {
+            background: #f8f9fa;
+        }
+
+        .solutions-section {
+            background: white;
+        }
+
+        .team-section {
+            background: #f8f9fa;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            color: white;
+        }
+
+        .contact-info {
+            margin-top: 30px;
+            font-size: 1.1em;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin: 10px 0;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .highlight-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+
+        .highlight-box h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .highlight-box p {
+            color: #856404;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128C7E;
+        }
+
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+        }
+
+        .hero-image {
+            max-width: 600px;
+            margin: 40px auto 0;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>Impulsando tu Negocio con la Ciencia de Datos</h1>
+        <p>Transforma tu estrategia empresarial con la potencia del análisis de datos. Descubre insights valiosos, predice el comportamiento del mercado y optimiza tus procesos para una ventaja competitiva significativa. La ciencia de datos te proporciona información crucial para tomar decisiones estratégicas y alcanzar el éxito.</p>
+        <a href="#contacto" class="btn">Descubre más</a>
+        <div class="hero-image">
+            <svg width="600" height="300" viewBox="0 0 600 300" style="background: rgba(255,255,255,0.1); border-radius: 10px;">
+                <!-- Dashboard mockup -->
+                <rect x="20" y="20" width="560" height="260" fill="white" rx="5"/>
+                <rect x="30" y="30" width="540" height="40" fill="#667eea" rx="3"/>
+                <text x="50" y="55" fill="white" font-size="16" font-weight="bold">Business Intelligence Dashboard</text>
+                
+                <!-- Charts -->
+                <rect x="40" y="90" width="250" height="180" fill="#f0f0f0" rx="3"/>
+                <polyline points="60,230 100,200 140,180 180,160 220,140 260,110" fill="none" stroke="#667eea" stroke-width="3"/>
+                
+                <rect x="310" y="90" width="250" height="80" fill="#f0f0f0" rx="3"/>
+                <rect x="330" y="110" width="40" height="40" fill="#764ba2"/>
+                <rect x="380" y="130" width="40" height="20" fill="#667eea"/>
+                <rect x="430" y="120" width="40" height="30" fill="#764ba2"/>
+                <rect x="480" y="105" width="40" height="45" fill="#667eea"/>
+                
+                <rect x="310" y="190" width="250" height="80" fill="#f0f0f0" rx="3"/>
+                <circle cx="435" cy="230" r="30" fill="none" stroke="#667eea" stroke-width="10" stroke-dasharray="60 30"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Sobre Nosotros -->
+    <div class="about-section">
+        <div class="container section">
+            <h2>Sobre Nosotros: Líderes en Transformación Digital</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; font-size: 1.1em;">
+                Somos un equipo de expertos en inteligencia de negocios y ciencia de datos, apasionados por ayudar a las empresas a alcanzar su máximo potencial. Con una amplia experiencia en diversas industrias, ofrecemos soluciones innovadoras que te permiten tomar decisiones estratégicas basadas en datos e impulsar la transformación digital en tu organización.
+            </p>
+
+            <div class="cards">
+                <div class="card">
+                    <svg width="100%" height="200" viewBox="0 0 400 200" style="border-radius: 8px; margin-bottom: 20px;">
+                        <rect width="400" height="200" fill="#667eea"/>
+                        <circle cx="200" cy="100" r="60" fill="white" opacity="0.2"/>
+                        <circle cx="150" cy="120" r="40" fill="white" opacity="0.3"/>
+                        <circle cx="250" cy="120" r="40" fill="white" opacity="0.3"/>
+                        <text x="200" y="105" text-anchor="middle" fill="white" font-size="20" font-weight="bold">EQUIPO</text>
+                    </svg>
+                    <span class="number">1</span>
+                    <h3>Experiencia</h3>
+                    <p>Contamos con un equipo de profesionales altamente capacitados con años de experiencia en el campo de la inteligencia de negocios y la ciencia de datos.</p>
+                </div>
+
+                <div class="card">
+                    <svg width="100%" height="200" viewBox="0 0 400 200" style="border-radius: 8px; margin-bottom: 20px;">
+                        <rect width="400" height="200" fill="#764ba2"/>
+                        <circle cx="200" cy="100" r="50" fill="none" stroke="white" stroke-width="3" opacity="0.3"/>
+                        <circle cx="200" cy="100" r="35" fill="none" stroke="white" stroke-width="3" opacity="0.4"/>
+                        <circle cx="200" cy="100" r="20" fill="white" opacity="0.5"/>
+                        <text x="200" y="175" text-anchor="middle" fill="white" font-size="18" font-weight="bold">INNOVACIÓN</text>
+                    </svg>
+                    <span class="number">2</span>
+                    <h3>Innovación</h3>
+                    <p>Estamos comprometidos con la innovación y la búsqueda de soluciones innovadoras para satisfacer las necesidades de nuestros clientes.</p>
+                </div>
+
+                <div class="card">
+                    <svg width="100%" height="200" viewBox="0 0 400 200" style="border-radius: 8px; margin-bottom: 20px;">
+                        <rect width="400" height="200" fill="#667eea"/>
+                        <polyline points="50,150 100,120 150,140 200,80 250,90 300,60 350,70" fill="none" stroke="white" stroke-width="4"/>
+                        <circle cx="200" cy="80" r="8" fill="white"/>
+                        <circle cx="300" cy="60" r="8" fill="white"/>
+                        <text x="200" y="180" text-anchor="middle" fill="white" font-size="18" font-weight="bold">RESULTADOS</text>
+                    </svg>
+                    <span class="number">3</span>
+                    <h3>Resultados</h3>
+                    <p>Nos enfocamos en resultados tangibles, ayudando a nuestros clientes a optimizar sus procesos, mejorar la toma de decisiones y generar un mayor retorno de la inversión.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Soluciones -->
+    <div class="solutions-section">
+        <div class="container section">
+            <h2>Nuestras Soluciones: Impulsa tu Negocio con Datos</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; font-size: 1.1em;">
+                Ofrecemos un amplio abanico de soluciones personalizadas para impulsar el crecimiento de tu negocio. Desde análisis de datos y visualización hasta modelos predictivos y machine learning, te ayudamos a convertir los datos en información valiosa para la toma de decisiones estratégicas.
+            </p>
+
+            <div class="cards">
+                <div class="card">
+                    <svg width="100%" height="200" viewBox="0 0 400 200" style="border-radius: 8px; margin-bottom: 20px;">
+                        <rect width="400" height="200" fill="#5a67d8"/>
+                        <rect x="50" y="50" width="300" height="100" fill="white" opacity="0.2" rx="5"/>
+                        <rect x="70" y="70" width="80" height="60" fill="white" opacity="0.3"/>
+                        <rect x="160" y="70" width="80" height="60" fill="white" opacity="0.3"/>
+                        <rect x="250" y="70" width="80" height="60" fill="white" opacity="0.3"/>
+                        <text x="200" y="175" text-anchor="middle" fill="white" font-size="18" font-weight="bold">ANÁLISIS</text>
+                    </svg>
+                    <h3>Análisis de Datos</h3>
+                    <p>Recopilación, limpieza y análisis de datos para obtener información significativa sobre tu negocio a través de herramientas fáciles de manejar como Excel, Access, Power Query o SQL.</p>
+                </div>
+
+                <div class="card">
+                    <svg width="100%" height="200" viewBox="0 0 400 200" style="border-radius: 8px; margin-bottom: 20px;">
+                        <rect width="400" height="200" fill="#6b46c1"/>
+                        <rect x="60" y="120" width="40" height="60" fill="white" opacity="0.4"/>
+                        <rect x="120" y="100" width="40" height="80" fill="white" opacity="0.5"/>
+                        <rect x="180" y="80" width="40" height="100" fill="white" opacity="0.6"/>
+                        <rect x="240" y="90" width="40" height="90" fill="white" opacity="0.5"/>
+                        <rect x="300" y="70" width="40" height="110" fill="white" opacity="0.4"/>
+                        <text x="200" y="40" text-anchor="middle" fill="white" font-size="18" font-weight="bold">VISUALIZACIÓN</text>
+                    </svg>
+                    <h3>Visualización de Datos</h3>
+                    <p>Creación de dashboards y reportes interactivos que permiten visualizar y comprender los datos de manera clara y eficaz a través de plataformas de fácil comprensión y manejo (Power BI / Looker Studio).</p>
+                </div>
+
+                <div class="card">
+                    <svg width="100%" height="200" viewBox="0 0 400 200" style="border-radius: 8px; margin-bottom: 20px;">
+                        <rect width="400" height="200" fill="#5a67d8"/>
+                        <polyline points="50,150 80,140 110,120 140,130 170,100 200,90 230,95 260,70 290,75 320,50 350,55" fill="none" stroke="white" stroke-width="3" opacity="0.6"/>
+                        <polyline points="50,170 80,165 110,155 140,150 170,140 200,135 230,130 260,120 290,115 320,105 350,100" fill="none" stroke="white" stroke-width="3" stroke-dasharray="5,5" opacity="0.4"/>
+                        <text x="200" y="35" text-anchor="middle" fill="white" font-size="18" font-weight="bold">PREDICCIÓN</text>
+                    </svg>
+                    <h3>Modelos Predictivos</h3>
+                    <p>Desarrollo de modelos que predicen tendencias futuras y te ayudan a tomar decisiones estratégicas con mayor precisión a través de Excel u otro tipo de herramientas según la necesidad (Excel o Python).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Equipo -->
+    <div class="team-section">
+        <div class="container section">
+            <h2>Equipo Experto: Profesionales</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; font-size: 1.1em;">
+                Nuestro equipo está compuesto por profesionales altamente capacitados y certificados en inteligencia de negocios y ciencia de datos. Contamos con expertos en diversas áreas, como estadística, machine learning, análisis de datos y visualización, lo que nos permite ofrecer soluciones personalizadas y de alta calidad.
+            </p>
+
+            <div class="cards">
+                <div class="card">
+                    <svg width="100%" height="200" viewBox="0 0 400 200" style="border-radius: 8px; margin-bottom: 20px;">
+                        <rect width="400" height="200" fill="#48bb78"/>
+                        <circle cx="200" cy="100" r="50" fill="white" opacity="0.3"/>
+                        <path d="M 200 60 L 220 90 L 200 85 L 180 90 Z" fill="white" opacity="0.5"/>
+                        <rect x="180" y="100" width="40" height="50" fill="white" opacity="0.4"/>
+                        <text x="200" y="175" text-anchor="middle" fill="white" font-size="18" font-weight="bold">EXPERIENCIA</text>
+                    </svg>
+                    <h3>Experiencia</h3>
+                    <p>Nuestra experiencia abarca diversas industrias y proyectos, lo que nos permite aplicar las mejores prácticas y estrategias.</p>
+                </div>
+
+                <div class="card">
+                    <svg width="100%" height="200" viewBox="0 0 400 200" style="border-radius: 8px; margin-bottom: 20px;">
+                        <rect width="400" height="200" fill="#4299e1"/>
+                        <rect x="150" y="60" width="100" height="80" fill="white" opacity="0.3" rx="5"/>
+                        <circle cx="200" cy="80" r="15" fill="white" opacity="0.5"/>
+                        <rect x="170" y="100" width="60" height="5" fill="white" opacity="0.4"/>
+                        <rect x="170" y="110" width="60" height="5" fill="white" opacity="0.4"/>
+                        <rect x="170" y="120" width="60" height="5" fill="white" opacity="0.4"/>
+                        <text x="200" y="175" text-anchor="middle" fill="white" font-size="18" font-weight="bold">CONOCIMIENTO</text>
+                    </svg>
+                    <h3>Conocimiento</h3>
+                    <p>Mantenernos a la vanguardia del conocimiento nos permite ofrecer soluciones innovadoras y adaptadas a las últimas tendencias.</p>
+                </div>
+
+                <div class="card">
+                    <svg width="100%" height="200" viewBox="0 0 400 200" style="border-radius: 8px; margin-bottom: 20px;">
+                        <rect width="400" height="200" fill="#ed8936"/>
+                        <path d="M 200 60 L 180 100 L 220 100 Z" fill="white" opacity="0.4"/>
+                        <rect x="190" y="100" width="20" height="40" fill="white" opacity="0.4"/>
+                        <circle cx="200" cy="150" r="5" fill="white" opacity="0.5"/>
+                        <text x="200" y="180" text-anchor="middle" fill="white" font-size="18" font-weight="bold">COMPROMISO</text>
+                    </svg>
+                    <h3>Compromiso</h3>
+                    <p>Nos comprometemos con el éxito de nuestros clientes, brindando un servicio personalizado y de alta calidad.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contacto -->
+    <div class="contact-section" id="contacto">
+        <div class="container section">
+            <h2>Contáctanos: Consulta por Nuestras Soluciones</h2>
+            
+            <div class="highlight-box" style="background: rgba(255,255,255,0.9); border-left: 4px solid #ffc107;">
+                <h3 style="color: #667eea;">¡El diagnóstico y primera consultoría es GRATIS!</h3>
+                <p style="color: #333;">Realizamos un primer diagnóstico y mapeo de proceso y de información, sugiriéndote posibles alternativas según el área o proceso que quieras impactar. Este primer acercamiento lo realizamos sin ningún costo.</p>
+            </div>
+
+            <div class="contact-info">
+                <p><strong>📞 Teléfono:</strong></p>
+                <a href="tel:+573112853322">+57 311-2853322</a>
+                
+                <p style="margin-top: 20px;"><strong>✉️ Correo Electrónico:</strong></p>
+                <a href="mailto:Kuriosamentegroup@gmail.com">Kuriosamentegroup@gmail.com</a>
+
+                <a href="https://wa.me/573112853322" class="whatsapp-btn" target="_blank">
+                    💬 Chatea con nosotros en WhatsApp
+                </a>
+
+                <p style="margin-top: 30px; font-size: 0.9em;">
+                    ¿Tienes alguna pregunta sobre nuestros servicios o quieres obtener información adicional? Nuestro equipo de expertos está disponible para responder a tus preguntas.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Copyright © 2025 Kuriosamente Group. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
